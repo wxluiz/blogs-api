@@ -14,7 +14,6 @@ module.exports = (sequelize, DataTypes) => {
     id: { type: DataTypes.INTEGER, primaryKey: true },
     displayName: DataTypes.STRING,
     email: DataTypes.STRING,
-    age: DataTypes.DATE,
     password: DataTypes.STRING,
     image: DataTypes.STRING,
   },
