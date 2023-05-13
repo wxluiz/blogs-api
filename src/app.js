@@ -1,8 +1,8 @@
 const express = require('express');
-const { login } = require('./controllers/login');
-const { userValidation } = require('./validations/validateUser');
-const userController = require('./controllers/userController');
-const { validateJWT } = require('./auth/validateJWT');
+
+const loginRouter = require('./routes/loginRouter');
+const userRouter = require('./routes/userRouter');
+const categoriesRouter = require('./routes/categoriesRouter');
 
 // ...
 
@@ -15,11 +15,9 @@ app.get('/', (_request, response) => {
 
 app.use(express.json());
 
-app.get('/user', validateJWT, userController.getAllUsers);
-app.get('/user/:id', validateJWT, userController.getById);
-
-app.post('/login', login);
-app.post('/user', userValidation, userController.createUser);
+app.use('/login', loginRouter);
+app.use('/user', userRouter);
+app.use('/categories', categoriesRouter);
 
 // ...
 
