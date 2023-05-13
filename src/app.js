@@ -16,6 +16,7 @@ app.get('/', (_request, response) => {
 app.use(express.json());
 
 app.get('/user', validateJWT, userController.getAllUsers);
+app.get('/user/:id', validateJWT, userController.getById);
 
 app.post('/login', login);
 app.post('/user', userValidation, userController.createUser);
