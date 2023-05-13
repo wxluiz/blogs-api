@@ -6,6 +6,12 @@ const getByEmail = async (email) => {
   return user;
 };
 
+const getById = async (id) => {
+  const user = await User.findOne({ where: { id } });
+
+  return user;
+};
+
 const createUser = async (displayName, email, password, image) => {
   const existingUser = await User.findOne({ where: { email } });
 
@@ -15,7 +21,15 @@ const createUser = async (displayName, email, password, image) => {
   return newUser;
 };
 
+const getAllUsers = async () => {
+  const users = await User.findAll();
+
+  return users;
+}; 
+
 module.exports = {
+  getAllUsers,
+  getById,
   getByEmail,
   createUser,
 };

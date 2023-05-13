@@ -23,6 +23,19 @@ const createUser = async (req, res) => {
   }
 };
 
+const getAllUsers = async (req, res) => {
+  const users = await UserService.getAllUsers();
+
+  const usersWithoutPassw = users.map((user) => {
+    const { password, ...otherValues } = user.dataValues;
+
+    return otherValues;
+  });
+
+  return res.status(200).json(usersWithoutPassw);
+};
+
 module.exports = {
+  getAllUsers,
   createUser,
 };
