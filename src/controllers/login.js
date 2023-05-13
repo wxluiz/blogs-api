@@ -1,7 +1,5 @@
-const jwt = require('jsonwebtoken');
 const UserService = require('../services/userService');
-
-const secret = process.env.JWT_SECRET || 'batatinha';
+const { createToken } = require('../auth/authFunctions');
 
 const isBodyValid = (email, password) => email && password;
 
@@ -20,12 +18,7 @@ const login = async (req, res) => {
       });
     }
 
-    const jwtConfig = {
-      expiresIn: '7d',
-      algorithm: 'HS256',
-    };
-
-    const token = jwt.sign({ data: { userId: user.id } }, secret, jwtConfig);
+    const token = createToken({ userId: user.id });
 
     return res.status(200).json({ token });
 };
