@@ -1,8 +1,9 @@
 const express = require('express');
-const { login } = require('../controllers/login');
+const { validateJWT } = require('../auth/validateJWT');
+const categoryController = require('../controllers/categoryController');
 
 const router = express.Router();
 
-router.get('/', login);
+router.post('/', validateJWT, categoryController.createCategory);
 
 module.exports = router;
