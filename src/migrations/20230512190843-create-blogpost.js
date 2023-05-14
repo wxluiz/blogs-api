@@ -17,7 +17,7 @@ module.exports = {
         allowNull: false,
         type: Sequelize.STRING,
       },
-      userID: {
+      userId: {
         type: Sequelize.INTEGER,
         field: 'user_id',
         references: {
