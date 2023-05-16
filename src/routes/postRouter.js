@@ -5,6 +5,7 @@ const postController = require('../controllers/postConstroller');
 const router = express.Router();
 
 router.get('/', validateJWT, postController.getAllPosts);
+router.get('/:id', validateJWT, postController.getPostById);
 
 router.post('/', validateJWT, postController.createPost);
 

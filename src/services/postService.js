@@ -30,7 +30,23 @@ const createPost = async (title, content, categoryIds, userId) => {
     return newPost;
 };
 
+const getPostById = async (id) => {
+  const post = await BlogPost.findOne(
+      { where: { id },
+        include: [
+          { model: User, as: 'user', attributes: { exclude: ['password'] } },
+          { model: Category, as: 'categories' },
+      ],
+    },
+);
+
+  if (!post) return { type: 'POST_DOES_NOT_EXIST' };
+
+  return post;
+};
+
 module.exports = {
   getAllPosts,
+  getPostById,
   createPost,
 };
