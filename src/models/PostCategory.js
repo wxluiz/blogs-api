@@ -25,14 +25,14 @@ PostCategory.associate = (models) => {
   models.BlogPost.belongsToMany(models.Category, {
     as: 'categories',
     through: PostCategory,
-    foreignKey: 'postId', // se refere ao id de Book na tabela de `users_books`
-    otherKey: 'categoryId', // se refere a outra chave de `users_books`
+    foreignKey: 'postId',
+    otherKey: 'categoryId',
   });
 
   models.Category.belongsToMany(models.BlogPost, {
     as: 'posts',
     through: PostCategory,
-    foreignKey: 'categoryId', // se refere ao id de Book na tabela de `users_books`
+    foreignKey: 'categoryId',
     otherKey: 'postId',
   })
 }

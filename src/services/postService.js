@@ -1,4 +1,6 @@
-const { BlogPost, User, Category } = require('../models');
+const CategoryService = require('./categoryService');
+
+const { BlogPost, User, Category, PostCategory } = require('../models');
 
 const getAllPosts = async () => {
   const posts = await BlogPost.findAll({
@@ -11,6 +13,24 @@ const getAllPosts = async () => {
   return posts;
 }; 
 
+const createPost = async (title, content, categoryIds, userId) => {
+  const categories = categoryIds
+    .map((category) => CategoryService.getCategoryById(category));
+
+    const resolvPromises = await Promise.all(categories);
+
+    const notFound = resolvPromises.some((category) => category === null);
+
+    if (notFound) return { type: 'CATEGORY_NOT_FOUD' };
+    const newPost = await BlogPost.create({ title, content, userId });
+  
+    await categoryIds.map((category) => PostCategory
+      .create({ postId: newPost.id, categoryId: category }));
+
+    return newPost;
+};
+
 module.exports = {
   getAllPosts,
+  createPost,
 };

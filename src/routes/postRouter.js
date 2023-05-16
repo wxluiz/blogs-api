@@ -6,4 +6,6 @@ const router = express.Router();
 
 router.get('/', validateJWT, postController.getAllPosts);
 
+router.post('/', validateJWT, postController.createPost);
+
 module.exports = router;
