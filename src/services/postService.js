@@ -45,8 +45,20 @@ const getPostById = async (id) => {
   return post;
 };
 
+const updatePost = async (id, title, content) => {
+  const updatedPost = await BlogPost.update(
+    { title, content },
+    { where: { id } },
+  );
+
+  console.log(updatedPost);
+
+  return updatedPost;
+};
+
 module.exports = {
   getAllPosts,
   getPostById,
   createPost,
+  updatePost,
 };

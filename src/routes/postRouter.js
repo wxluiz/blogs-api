@@ -9,4 +9,6 @@ router.get('/:id', validateJWT, postController.getPostById);
 
 router.post('/', validateJWT, postController.createPost);
 
+router.put('/:id', validateJWT, postController.updatePost);
+
 module.exports = router;

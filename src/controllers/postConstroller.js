@@ -37,8 +37,33 @@ const getPostById = async (req, res) => {
   return res.status(200).json(post);
 };
 
+const updatePost = async (req, res) => {
+  const { id } = req.params;
+  const { id: userId } = req.user.dataValues;
+  const { title, content } = req.body;
+
+  if (Number(id) !== Number(userId)) {
+  return res.status(401).json({
+    message: 'Unauthorized user',
+  }); 
+}
+
+  if (!title || !content) {
+  return res.status(400).json({
+    message: 'Some required fields are missing',
+  }); 
+}
+
+  await PostService.updatePost(id, title, content);
+
+  const updatedPost = await PostService.getPostById(id);
+
+  return res.status(200).json(updatedPost);
+};
+
 module.exports = {
   getAllPosts,
   getPostById,
   createPost,
+  updatePost,
 };
