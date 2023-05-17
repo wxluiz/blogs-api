@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const CategoryService = require('./categoryService');
 
 const { BlogPost, User, Category, PostCategory } = require('../models');
@@ -62,10 +63,29 @@ const deletePost = async (id) => {
   return post;
 };
 
+const searchPost = async (q) => {
+  const posts = await BlogPost.findAll({
+    where: {
+      [Op.or]: [
+
+        { title: { [Op.substring]: q } },
+        { content: { [Op.substring]: q } }, 
+      ],
+    },
+    include: [
+      { model: User, as: 'user', attributes: { exclude: ['password'] } },
+      { model: Category, as: 'categories' },
+    ],
+  });
+
+  return posts;
+};
+
 module.exports = {
   getAllPosts,
   getPostById,
   createPost,
   updatePost,
   deletePost,
+  searchPost,
 };

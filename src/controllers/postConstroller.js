@@ -83,10 +83,21 @@ const deletePost = async (req, res) => {
   return res.status(204).json();
 };
 
+const searchPost = async (req, res) => {
+  const { q } = req.query;
+
+  const posts = await PostService.searchPost(q);
+
+  if (!posts) return res.status(200).json([]);
+
+  return res.status(200).json(posts);
+};
+
 module.exports = {
   getAllPosts,
   getPostById,
   createPost,
   updatePost,
   deletePost,
+  searchPost,
 };
