@@ -27,9 +27,16 @@ const getAllUsers = async () => {
   return users;
 }; 
 
+const deleteUser = async (id) => {
+  const user = await User.destroy({ where: { id } });
+
+  return user;
+};
+
 module.exports = {
   getAllUsers,
   getById,
   getByEmail,
   createUser,
+  deleteUser,
 };

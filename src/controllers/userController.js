@@ -48,8 +48,17 @@ const getById = async (req, res) => {
   return res.status(200).json(otherValues);
 };
 
+const deleteUser = async (req, res) => {
+  const { id } = req.user.dataValues;
+
+  await UserService.deleteUser(id);
+
+  return res.status(204).json();
+};
+
 module.exports = {
   getAllUsers,
   createUser,
   getById,
+  deleteUser,
 };
