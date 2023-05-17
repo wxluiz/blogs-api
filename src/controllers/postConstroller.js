@@ -61,9 +61,32 @@ const updatePost = async (req, res) => {
   return res.status(200).json(updatedPost);
 };
 
+const deletePost = async (req, res) => {
+  const { id } = req.params;
+  const { id: idUser } = req.user.dataValues;
+
+  const postExist = await PostService.getPostById(id);
+  
+  if (postExist.type) {
+  return res.status(404).json({
+    message: 'Post does not exist',
+    }); 
+} 
+  
+  if (Number(idUser) !== Number(postExist.userId)) {
+    return res.status(401).json({
+      message: 'Unauthorized user',  
+    });
+  }
+  await PostService.deletePost(id);
+  
+  return res.status(204).json();
+};
+
 module.exports = {
   getAllPosts,
   getPostById,
   createPost,
   updatePost,
+  deletePost,
 };

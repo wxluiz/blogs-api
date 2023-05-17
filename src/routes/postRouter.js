@@ -11,4 +11,6 @@ router.post('/', validateJWT, postController.createPost);
 
 router.put('/:id', validateJWT, postController.updatePost);
 
+router.delete('/:id', validateJWT, postController.deletePost);
+
 module.exports = router;
